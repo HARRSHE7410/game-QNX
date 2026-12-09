@@ -1,0 +1,17 @@
+# large or private files must never be committed
+*.mp4
+*.mov
+*.zip
+*.tar.gz
+*.exe
+*.rec
+metrics*.csv
+.godot/
+*.import
+*.uid
+__pycache__/
+.env
+*.pem
+*.key
+dss_server
+tide_server

@@ -1,0 +1,17 @@
+config_version=5
+
+[application]
+config/name="Deep Sea Saboteur"
+run/main_scene="res://main.tscn"
+run/low_processor_mode=false
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.02, 0.05, 0.09, 1)

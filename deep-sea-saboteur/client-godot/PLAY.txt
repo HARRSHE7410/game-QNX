@@ -1,0 +1,12 @@
+DEEP SEA SABOTEUR - PLAYERS
+1. Install Godot 4.4 or newer (standard version), free from godotengine.org
+2. Unzip this folder. In Godot: Import > select project.godot > press F5.
+3. Paste the invite from the host (address#code), choose a name, press Dive in.
+
+The host must have the QNX server running. The game does nothing without it.
+
+WASD/arrows move | E hold: repair or maintenance | T chat | G sonar (Sonar room)
+R report a fallen diver / sound the alarm | F eliminate, Q sabotage (saboteur) | F3 stats
+Enter: captain starts the mission
+
+Made with Godot Engine: https://godotengine.org/license
