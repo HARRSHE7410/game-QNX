@@ -502,6 +502,14 @@ The same seed and the same events in the same ticks give exactly the same game. 
 - The Godot clients write only the optional metrics CSV (F4).
 - No system is completely safe; these steps reduce risk.
 
+## Future upgrades
+
+- Rebuild `tide_server` with the updated `server/rt_qnx.c` on QNX and confirm the late and overrun counters stop climbing after a long stall.
+- Test Tidebreak with several players over LAN and over a Cloudflare tunnel.
+- Run Tidebreak in a VMware QNX VM as well as in QEMU.
+- Make Tidebreak start in 2D on QNX by default, since 3D is slow under software rendering.
+- Add TLS between the relay and the QNX server.
+
 ## Licences
 
 Godot Engine is MIT licensed ([godotengine.org/license](https://godotengine.org/license)). QNX SDP and the QNX images are used under QNX's non-commercial licence and are not included here. Cloudflare's `cloudflared` is a separate download.
