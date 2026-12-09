@@ -502,6 +502,13 @@ The same seed and the same events in the same ticks give exactly the same game. 
 - The Godot clients write only the optional metrics CSV (F4).
 - No system is completely safe; these steps reduce risk.
 
+## Demo videos
+
+Screen recordings of both setups: [Google Drive folder](https://drive.google.com/drive/folders/1iwBZIj82GnWxS2LbFrhwQdv_Q8F_27b8?usp=drive_link)
+
+- `Hybrid.mp4`: Deep Sea Saboteur with the QNX server in VMware.
+- `self-contained.mp4`: Tidebreak running inside QNX.
+
 ## Future upgrades
 
 - Rebuild `tide_server` with the updated `server/rt_qnx.c` on QNX and confirm the late and overrun counters stop climbing after a long stall.
