@@ -271,6 +271,15 @@ The QNX Quick Start Target Image runs in QEMU inside WSL2. The Tidebreak server,
 
 3. When it finishes, a `qemu` folder appears next to the script. This guide uses `~/qnx-qemu/qemu`.
 
+**Manual unpack in WSL (used in the test setup).** If the image was installed on Windows, for example under `C:\Users\<you>\qnx800\images\qemu`, join and extract the split files into a folder inside Ubuntu. Extracting inside the Ubuntu file system is much faster than on `/mnt/c`:
+
+```
+mkdir -p ~/qnx-qemu && cd ~/qnx-qemu
+cat /mnt/c/Users/<you>/qnx800/images/qemu/qnx_sdp8.0_qemu_quickstart_20260902.tar.gz.* | tar -xzSvf -
+```
+
+The `-S` keeps sparse disk files small. The file name carries the image date, so use the name of the files you downloaded.
+
 ### B3. Start QNX
 
 1. In Ubuntu, load the SDP environment (the SDP folder is typically `~/qnx800`) and go to the image folder:
@@ -297,6 +306,29 @@ The QNX Quick Start Target Image runs in QEMU inside WSL2. The Tidebreak server,
 
    You can also stop it with Ctrl+A then x in the serial console, or by closing the window.
 
+**Manual launch with port forwarding (used in the test setup).** This starts the same image directly with QEMU and forwards ports to Windows, so `127.0.0.1` on the laptop reaches QNX:
+
+```
+cd ~/qnx-qemu/qemu
+qemu-system-x86_64 \
+  -enable-kvm -cpu host -smp 4 -m 4G \
+  -drive file=output/disk-qemu.vmdk,if=ide,id=drv0,cache=writeback \
+  -kernel output/ifs.bin \
+  -netdev user,id=net0,hostfwd=tcp::8080-:8080,hostfwd=tcp::2222-:22,hostfwd=tcp::8000-:8000,hostfwd=tcp::5901-:5901 \
+  -device virtio-net-pci,netdev=net0,mac=52:54:00:cf:bf:ed \
+  -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
+  -vga none -device virtio-vga -display sdl \
+  -serial mon:stdio
+```
+
+| Forward | Meaning |
+|---|---|
+| host 2222 to QNX 22 | ssh and scp into QNX |
+| host 8080 to QNX 8080 | the Tidebreak relay's WebSocket port |
+| host 8000 and 5901 | spare ports for web and VNC use |
+
+Run this from the same WSL window and leave it open; closing it stops the VM.
+
 ### B4. Build the Tidebreak server
 
 The server only builds for QNX. Pick one way.
@@ -321,6 +353,14 @@ Copy the `tidebreak` folder (with the built `tide_server`) to `~/tidebreak` insi
 mkqnximage --getip
 scp -r <path-to-repo>/tidebreak <user>@<VM-address>:~/
 ```
+
+With the manual launch above, copy from Windows PowerShell through the forwarded port 2222 (use the `qnxuser` password from the **Readme** icon of the welcome screen):
+
+```
+scp -P 2222 -r C:\path\to\repo\tidebreak qnxuser@127.0.0.1:~/
+```
+
+Then in QNX: `cd ~/tidebreak` and `chmod +x tide_server`.
 
 The login details for the image are on the **Readme** icon of the QNX welcome screen. `/data/home/qnxuser/tidebreak` is the full path of `~/tidebreak` for the `qnxuser` account.
 
